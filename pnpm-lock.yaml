@@ -228,8 +228,8 @@ importers:
         specifier: 4.8.2
         version: 4.8.2
       tailwind-variants:
-        specifier: 4.1.0
-        version: 4.1.0
+        specifier: 4.2.0
+        version: 4.2.0
       takumi-js:
         specifier: 2.23.2
         version: 2.23.2(csstype@3.2.4)(react@19.3.1)
@@ -2040,8 +2040,8 @@ packages:
       babel-plugin-macros:
         optional: true
 
-  tailwind-variants@4.1.0:
-    resolution: {integrity: sha512-oAYpaB3eFFpitkhcaVD+q9Q+evW2L2AHC6uNuIMHqa8WZGVi17OanN4j5d1l99fGDYBWq9LYg0ew/458XVXWlQ==}
+  tailwind-variants@4.2.0:
+    resolution: {integrity: sha512-t646tNEgcAzcn948eHKcWnNAOxxVW5mWZLMPw4R/KT3g5vqaWYXpPHw+7f+Owntxq4X4PZ5TCP2VnjylMynXsA==}
     engines: {node: '>=16.9.x', pnpm: '>=7.x'}
 
   tailwindcss@4.3.5:
@@ -3953,7 +3953,7 @@ snapshots:
       client-only: 0.0.1
       react: 19.3.1
 
-  tailwind-variants@4.1.0: {}
+  tailwind-variants@4.2.0: {}
 
   tailwindcss@4.3.5: {}
 
