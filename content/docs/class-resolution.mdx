@@ -66,6 +66,18 @@ cn('font-bold font-[700]');   // => "font-[700]"
 cn('font-sans font-[700]');   // => "font-sans font-[700]"
 ```
 
+## Gradient directions
+
+The built-in merge rules follow [`cn`](https://github.com/shadcn-ui/cn) 0.5.2. The Tailwind v4 `bg-linear-to-*` classes do not conflict with background colors. The legacy `bg-gradient-to-*` classes do, and the later class wins:
+
+```ts
+cn('bg-linear-to-r bg-blue-500');   // => "bg-linear-to-r bg-blue-500"
+cn('bg-gradient-to-r bg-blue-500'); // => "bg-blue-500"
+cn('bg-blue-500 bg-gradient-to-r'); // => "bg-gradient-to-r"
+```
+
+Use `bg-linear-to-*` when you need both. Color stops such as `from-blue-500` do not conflict with either form.
+
 ## `cnMerge` — custom merge config
 
 When you need per-call control over merge behavior, use `cnMerge`. It returns a function that accepts config:
@@ -108,7 +120,16 @@ cnMerge('px-2', 'px-4')({
 | `cnMerge` | Custom merge config | Not exported |
 | `cx` | Concat only | Concat only |
 | `tv` | Merge enabled by default | No table. Inject with `createTV({ twMerge })` |
-| `twMerge`, `twJoin`, `clsx` | Exported, also on `/merge` | `clsx` only, strings-only shape |
+| `twMerge`, `twJoin`, `clsx` | Exported, also on `/merge` | `clsx` only, strings only |
+
+Lite `clsx` works like `clsx/lite`: it joins strings and ignores arrays, objects, and numbers. Use `cx` on lite when you need those:
+
+```ts
+import { clsx, cx } from 'tailwind-variants/lite';
+
+clsx('px-4', ['py-2'], { hidden: true }); // => "px-4"
+cx('px-4', ['py-2'], { hidden: true });   // => "px-4 py-2 hidden"
+```
 
 Import from `tailwind-variants` for the built-in table. Import from `tailwind-variants/lite` when you skip it, or inject a function you already have. See [Configuration](/docs/configuration#lite-build).
 

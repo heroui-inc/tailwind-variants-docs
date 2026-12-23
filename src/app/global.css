@@ -216,11 +216,6 @@ html {
   scrollbar-gutter: stable;
 }
 
-html > body[data-scroll-locked] {
-  margin-right: 0 !important;
-  --removed-body-scroll-bar-size: 0 !important;
-}
-
 .dragging-ew,
 .dragging-ew * {
   user-select: none !important;
@@ -532,9 +527,7 @@ html > body[data-scroll-locked] {
   border-inline-end: none;
 }
 
-#nd-notebook-layout
-  #nd-sidebar
-  > div:first-child:not(:has(a, button, [data-state])) {
+#nd-notebook-layout #nd-sidebar > div:first-child:not(:has(a, button)) {
   display: none;
 }
 
@@ -544,8 +537,7 @@ html > body[data-scroll-locked] {
   display: none;
 }
 
-#nd-notebook-layout #nd-sidebar [data-sidebar-viewport],
-#nd-notebook-layout #nd-sidebar [data-radix-scroll-area-viewport] {
+#nd-notebook-layout #nd-sidebar [data-id$="-viewport"] {
   padding-block: 0.75rem;
 }
 

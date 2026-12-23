@@ -140,7 +140,7 @@ const HomeMobileMenu = () => {
       >
         <ChevronDownIcon
           size={20}
-          className="size-5.5 transition-transform duration-300 group-data-[state=open]:rotate-180"
+          className="size-5.5 transition-transform duration-300 group-data-popup-open:rotate-180"
         />
       </PopoverTrigger>
       <PopoverContent
@@ -213,7 +213,7 @@ const DocsMobileMenu = () => {
       >
         <ChevronDownIcon
           size={20}
-          className="size-5.5 transition-transform duration-300 group-data-[state=open]:rotate-180"
+          className="size-5.5 transition-transform duration-300 group-data-popup-open:rotate-180"
         />
       </PopoverTrigger>
       <PopoverContent
@@ -299,5 +299,9 @@ export const SiteHeader = ({ variant }: SiteHeaderProps) => {
     </HeaderShell>
   );
 };
+
+export const HomeHeader = () => <SiteHeader variant="home" />;
+
+export const DocsHeader = () => <SiteHeader variant="docs" />;
 
 export { getVersion };

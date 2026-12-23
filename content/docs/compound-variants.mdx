@@ -63,6 +63,28 @@ const card = tv({
 });
 ```
 
+## Editing compound rules
+
+The first call to a recipe captures its `compoundVariants` and `compoundSlots` rules and their condition keys. After that:
+
+- Edits to an existing rule's condition values, `class`, `className`, or `compoundSlots` target list (`slots`) take effect on the next parent call, meaning a call to the recipe itself, not to a slot function
+- Adding, removing, reordering, or replacing rules, or changing a rule's condition keys, needs a new recipe
+
+```ts
+const button = tv({
+  base: 'font-medium',
+  variants: { size: { sm: 'text-sm', lg: 'text-lg' } },
+  compoundVariants: [{ size: 'lg', class: 'shadow-sm' }]
+});
+
+button({ size: 'lg' }); // => "font-medium text-lg shadow-sm"
+
+button.compoundVariants[0].class = 'shadow-lg';
+button({ size: 'lg' }); // => "font-medium text-lg shadow-lg"
+```
+
+A slot function you already hold keeps its original classes when called with no arguments or just a class override. A variant override recomputes its classes, so call the recipe once first if you edited a rule's classes or slot targets.
+
 ## When to use them
 
 Use compound variants for styles that depend on more than one axis at once — for example primary + large, or flat + primary. Keep styles that belong to a single axis on that axis.

@@ -89,6 +89,24 @@ const tv = createTV({
 
 The config entry also exports `extendTailwindMerge`, `createTailwindMerge`, `fromTheme`, `validators`, `mergeConfigs`, and `getDefaultConfig`.
 
+### Typed group ids
+
+By default, `createTwMerge` and `extendTailwindMerge` accept any class group or theme id. Pass your extra ids as type parameters, class groups first and theme ids second, to turn an undeclared id into a type error:
+
+```ts
+import { extendTailwindMerge } from 'tailwind-variants/config';
+
+// ✗ an undeclared id such as `headng` would be a compile error
+const twMerge = extendTailwindMerge<'heading', 'brand'>({
+  extend: {
+    theme: { brand: ['hero'] },
+    classGroups: { heading: ['h1', 'h2'] }
+  }
+});
+```
+
+Built-in ids such as `font-size` and `spacing` are always accepted.
+
 ## Per-recipe config
 
 Pass config as the second argument to `tv` for one-off overrides:
