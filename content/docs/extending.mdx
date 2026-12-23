@@ -22,7 +22,7 @@ Pass a parent recipe via the `extend` option (arrays of parents are covered in [
 
 `extend` deep-merges:
 
-- **base** — concatenated
+- **base** — concatenated, parent first, so the child wins conflicts
 - **slots** — merged by key
 - **variants** — merged by axis; new keys add axes, existing keys add values
 - **defaultVariants** — child overrides parent for matching keys
@@ -50,6 +50,20 @@ const slotted = tv({
 const { base, icon } = slotted({ size: 'sm' });
 base(); // => "p-1 text-sm" (the parent's string lands on base)
 icon(); // => "size-4 size-3"
+```
+
+The child's own `base` still wins when it adds slots to a plain parent:
+
+```ts
+const parent = tv({ base: 'p-2 text-sm' });
+
+const panel = tv({
+  extend: parent,
+  base: 'p-4',
+  slots: { title: 'font-bold' }
+});
+
+panel().base(); // => "text-sm p-4"
 ```
 
 ## Extending slotted recipes

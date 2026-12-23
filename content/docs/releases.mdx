@@ -3,6 +3,33 @@ title: "Releases"
 description: "Notable Tailwind Variants releases and changes, including performance, merge, and API updates."
 ---
 
+## v4.2.0
+
+Minor release ([#331](https://github.com/heroui-inc/tailwind-variants/pull/331)). Typed ids for custom merge configs, merge rules aligned with `cn` 0.5.2, and fixes for `extend`, compound slots, and slot names.
+
+### Highlights
+
+- **Typed merge config ids**. `createTwMerge` and `extendTailwindMerge` accept optional type parameters for extra class group and theme ids, so an undeclared id is a type error. Calls without them accept any id, as before ([Typed group ids](/docs/configuration#typed-group-ids))
+- **Legacy gradients**. The built-in merge rules follow [`cn`](https://github.com/shadcn-ui/cn) 0.5.2. `bg-gradient-to-*` now conflicts with background colors, and the later class wins. It no longer conflicts with `bg-linear-to-*`, other background images, or `bg-none`. `bg-linear-to-*` is unchanged and stays next to a background color ([Gradient directions](/docs/class-resolution#gradient-directions))
+
+### Fixes
+
+- **Child `base` with new slots**. When a child adds `slots` to a parent without slots, the child's `base` comes after the parent's and wins conflicts. It used to come before the parent's, so its conflicting classes were dropped ([#332](https://github.com/heroui-inc/tailwind-variants/issues/332)) ([Extending](/docs/extending#merge-behavior))
+- **Compound slot targets**. Editing the `slots` list of an existing `compoundSlots` rule after the first call now takes effect on the next parent call ([Editing compound rules](/docs/compound-variants#editing-compound-rules))
+- **Slot names**. Slots named after prototype members, such as `constructor`, `toString`, or `__proto__`, return only the classes you define
+- **Optional config**. `createTwMerge()` and `extendTailwindMerge()` without a config return the default merge instead of throwing
+
+### Gradient directions
+
+Use `bg-linear-to-*` when a gradient and a background color belong together:
+
+```ts
+import { cn } from 'tailwind-variants';
+
+cn('bg-gradient-to-r bg-blue-500'); // => "bg-blue-500"
+cn('bg-linear-to-r bg-blue-500');   // => "bg-linear-to-r bg-blue-500"
+```
+
 ## v4.1.0
 
 Minor release. `defineVariants` for options kept apart from `tv()`, a props cache keyed on variant props only, and cache consistency fixes.
@@ -77,7 +104,7 @@ Major release ([#306](https://github.com/heroui-inc/tailwind-variants/pull/306))
 - **`compoundSlots` without `variants`**. Multiple `compoundSlots` entries no longer break type inference when a recipe has no `variants`
 - **Lite inject**. `createTV({ twMerge })` and `createCN({ twMerge })` on `/lite` ([Configuration](/docs/configuration#lite-build))
 - **`twMergeConfig` knobs**. `cacheSize` and `prefix` are applied on the config entry
-- **Merge fixes**. Unlabeled `font-[Inter]` is a family and `font-[700]` a weight. `contain-*`, `bg-gradient-to-*`, `bg-conic`, `columns-auto`, `max-h-none`, and extra size scales merge correctly
+- **Merge fixes**. Unlabeled `font-[Inter]` is a family and `font-[700]` a weight. `contain-*`, `bg-conic`, `columns-auto`, `max-h-none`, and extra size scales merge correctly. `bg-gradient-to-*` merges as a background image (changed in [v4.2.0](#v420))
 - **Custom animations**. As in 3.3.1 and `tailwind-merge`, only `animate-spin`, `animate-ping`, `animate-pulse`, and `animate-bounce` conflict by default. Custom names such as `animate-wiggle` and plugin classes such as `animate-in` are kept alongside them. Declare custom names through `twMergeConfig` `extend.theme.animate` on `tailwind-variants/config`
 
 ### Multi-extend

@@ -3,7 +3,7 @@ title: "API Reference"
 description: "Reference for tv, createTV, createCN, defineVariants, VariantProps, cn/cx/cnMerge, and configuration types exported by Tailwind Variants."
 ---
 
-Condensed reference for `tailwind-variants` v4.1.0.
+Condensed reference for `tailwind-variants` v4.2.0.
 
 ```ts
 import {
@@ -33,7 +33,7 @@ import { tv, createTV, createCN, defineVariants, cn, cx } from 'tailwind-variant
 | `tailwind-variants` | `tv`, `createTV`, `defineVariants`, `cn`, `cnMerge`, `cx`, `defaultConfig`, plus `twMerge`, `twJoin`, `clsx`. Ships the built-in merge table |
 | `tailwind-variants/merge` | `twMerge`, `twJoin`, `clsx`, `cn`, `cx`. The merger without the recipe runtime. No `tv` |
 | `tailwind-variants/config` | Everything on the default entry, including `defineVariants`, with `twMergeConfig` support, plus `createTwMerge`, `extendTailwindMerge`, `createTailwindMerge`, `fromTheme`, `validators`, `mergeConfigs`, `getDefaultConfig`. Includes the table compiler, so it is the largest entry |
-| `tailwind-variants/lite` | `tv`, `createTV`, `createCN`, `defineVariants`, `cn`, `cx`. No table, so it is the smallest entry. Bring your own `twMerge` |
+| `tailwind-variants/lite` | `tv`, `createTV`, `createCN`, `defineVariants`, `cn`, `cx`, plus a strings-only `clsx`. No table, so it is the smallest entry. Bring your own `twMerge` |
 
 `clsx` is also the default export of the default and merge entries, so `tailwind-merge` and `clsx` can be aliased to this package. See [Migration](/docs/migration#pick-one-engine).
 
@@ -197,7 +197,7 @@ twJoin('a', ['b'], false && 'c'); // => "a b"
 clsx('a', 0, { b: true }); // => "a b"
 ```
 
-`twMerge` accepts strings and nested arrays, no object syntax. `twJoin` joins strings and arrays. `clsx` follows clsx. See [Class Resolution](/docs/class-resolution#cx-vs-clsx-vs-twjoin).
+`twMerge` accepts strings and nested arrays, no object syntax. `twJoin` joins strings and arrays. `clsx` follows clsx. On `/lite`, `clsx` is also exported by name and as the default, but like `clsx/lite` it joins strings only and ignores arrays, objects, and numbers. See [Class Resolution](/docs/class-resolution#cx-vs-clsx-vs-twjoin).
 
 ## `defineVariants`
 
