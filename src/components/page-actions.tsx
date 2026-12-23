@@ -117,7 +117,7 @@ const splitTriggerClass = cn(
   'inline-flex h-7 w-7 shrink-0 items-center justify-center self-stretch',
   'text-subtle transition-colors',
   'hover:bg-default hover:text-foreground',
-  'data-[state=open]:bg-default data-[state=open]:text-foreground',
+  'data-popup-open:bg-default data-popup-open:text-foreground',
   'motion-reduce:transition-none',
   easeOut,
   focusRing,

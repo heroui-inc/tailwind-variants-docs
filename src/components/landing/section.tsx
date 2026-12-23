@@ -14,9 +14,9 @@ type LandingSectionProps = {
 };
 
 const borderClass: Record<Border, string | null> = {
-  'x-b': 'border-border border-b md:border-x',
-  'x-y': 'border-border border-y md:border-x',
-  full: 'border-border border-b md:border',
+  'x-b': 'border-border border-b',
+  'x-y': 'border-border border-y',
+  full: 'border-border border-b',
   none: null
 };
 
