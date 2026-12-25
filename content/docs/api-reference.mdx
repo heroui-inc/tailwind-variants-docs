@@ -3,7 +3,7 @@ title: "API Reference"
 description: "Reference for tv, createTV, createCN, defineVariants, VariantProps, cn/cx/cnMerge, and configuration types exported by Tailwind Variants."
 ---
 
-Condensed reference for `tailwind-variants` v4.2.0.
+Condensed reference for `tailwind-variants` v4.2.1.
 
 ```ts
 import {
@@ -245,7 +245,7 @@ type ThemeProps = VariantProps<typeof buttonTheme>; // same as VariantProps<type
 | `TVDefineVariants` | Call signature of `defineVariants` |
 | `TVConfig` | Default-entry config: `twMerge`, `debug` |
 | `TVCustomConfig` | Config-entry config: `TVConfig` plus `twMergeConfig` |
-| `TWMergeConfig` | Shape of `twMergeConfig`: `{ extend, override, cacheSize, prefix }` or a full config |
+| `TWMergeConfig` | Shape of `twMergeConfig`: `{ extend, override, cacheSize, prefix }` or a complete config. Both extend the defaults. To replace them, see [Complete configs](/docs/configuration#complete-configs) |
 | `TVLiteConfig` | Lite config: `{ twMerge?: boolean \| TwMergeFn }` |
 | `TwMergeFn` | `(classList: string) => string` |
 

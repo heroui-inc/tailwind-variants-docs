@@ -3,6 +3,33 @@ title: "Releases"
 description: "Notable Tailwind Variants releases and changes, including performance, merge, and API updates."
 ---
 
+## v4.2.1
+
+Patch release ([#335](https://github.com/heroui-inc/tailwind-variants/pull/335)). Complete merge configs replace the defaults in `createTwMerge` and `createTailwindMerge`, as in `tailwind-merge`.
+
+### Fixes
+
+- **Complete configs**. `createTwMerge` and `createTailwindMerge` use a complete config as given, so a class group or conflict you removed stays removed. It used to be added on top of the defaults, which brought the removed parts back ([#334](https://github.com/heroui-inc/tailwind-variants/pull/334)) ([Complete configs](/docs/configuration#complete-configs))
+- **`extend` and `override` on a complete config**. `createTwMerge` applies them to that config's own groups. `createTailwindMerge` ignores them, as in `tailwind-merge`. Use `mergeConfigs` in a transform instead
+- **Shared base configs**. `createTailwindMerge` recompiles on every call, as in `tailwind-merge`. When a transform changes a base config shared between calls, the next call gives the updated result
+
+Partial configs still extend the defaults. So do `twMergeConfig` and objects passed to `extendTailwindMerge`, even when the config is complete.
+
+### Complete configs
+
+Remove a group from the default config, and its classes no longer conflict:
+
+```ts
+import { createTwMerge, getDefaultConfig } from 'tailwind-variants/config';
+
+const defaults = getDefaultConfig();
+const { p, ...classGroups } = defaults.classGroups;
+
+const twMerge = createTwMerge({ ...defaults, classGroups });
+
+twMerge('p-2 p-4 m-2 m-3'); // => "p-2 p-4 m-3" (4.2.0: "p-4 m-3")
+```
+
 ## v4.2.0
 
 Minor release ([#331](https://github.com/heroui-inc/tailwind-variants/pull/331)). Typed ids for custom merge configs, merge rules aligned with `cn` 0.5.2, and fixes for `extend`, compound slots, and slot names.

@@ -27,6 +27,8 @@ import { createTV } from 'tailwind-variants/lite';
 export const tv = createTV({ twMerge: createTwMerge(twMergeConfig) });
 ```
 
+`createTwMerge` and `twMergeConfig` differ for a complete config, such as an edited `getDefaultConfig()` result. `createTwMerge` replaces the defaults with it, while `twMergeConfig` always extends them. See [Complete configs](/docs/configuration#complete-configs).
+
 ### `experimentalParseClassName` removed
 
 Compiled tables cannot run a per-class parse hook. Keep `tailwind-merge` and inject it:
