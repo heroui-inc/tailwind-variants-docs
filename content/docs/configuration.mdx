@@ -74,7 +74,7 @@ const tv = createTV({
 });
 ```
 
-Prefer `{ extend, override }` over replacing the entire config. Existing `twMergeConfig` objects from tailwind-merge generally keep working. `cacheSize` and `prefix` on that object are applied. `experimentalParseClassName` is not supported; see [Migration](/docs/migration#experimentalparseclassname-removed).
+Prefer `{ extend, override }`. `twMergeConfig` always extends the defaults, even when you pass a complete config. To replace them, see [Complete configs](#complete-configs). Existing `twMergeConfig` objects from tailwind-merge generally keep working. `cacheSize` and `prefix` on that object are applied. `experimentalParseClassName` is not supported; see [Migration](/docs/migration#experimentalparseclassname-removed).
 
 To keep the default or lite import, compile the config once and inject the result through `twMerge`:
 
@@ -88,6 +88,53 @@ const tv = createTV({
 ```
 
 The config entry also exports `extendTailwindMerge`, `createTailwindMerge`, `fromTheme`, `validators`, `mergeConfigs`, and `getDefaultConfig`.
+
+### Complete configs
+
+A config is complete when it has its own `theme`, `classGroups`, `conflictingClassGroups`, and `conflictingClassGroupModifiers` objects and an `orderSensitiveModifiers` array. `getDefaultConfig()` returns one. Any other object is an extension of the defaults.
+
+| API | Extension object | Complete config | `(defaultConfig) => config` |
+| --- | --- | --- | --- |
+| `createTwMerge` | Extends | Replaces | Replaces |
+| `extendTailwindMerge` | Extends | Extends | Replaces |
+| `twMergeConfig` | Extends | Extends | Not accepted |
+
+The function must return a complete config, not an extension.
+
+Use `createTwMerge` with a complete config to remove a built-in group or conflict:
+
+```ts
+import {
+  createTwMerge,
+  extendTailwindMerge,
+  getDefaultConfig
+} from 'tailwind-variants/config';
+
+const defaults = getDefaultConfig();
+const { p, ...classGroups } = defaults.classGroups;
+const config = { ...defaults, classGroups };
+
+createTwMerge(config)('p-2 p-4');       // => "p-2 p-4"
+extendTailwindMerge(config)('p-2 p-4'); // => "p-4"
+```
+
+A complete config passed to `createTwMerge` can also carry `extend` and `override`. They apply to that config's own groups, and your object is not changed. `extendTailwindMerge` and `twMergeConfig` apply them to the defaults instead, and the config's own groups can bring back a group that `override` cleared.
+
+`createTailwindMerge` takes a function that returns a config, then any number of transforms. A complete final result replaces the defaults, and any other object extends them. `createTailwindMerge` ignores `extend` and `override` on a complete result, so call `mergeConfigs` in a transform instead:
+
+```ts
+import {
+  createTailwindMerge,
+  getDefaultConfig,
+  mergeConfigs
+} from 'tailwind-variants/config';
+
+const twMerge = createTailwindMerge(getDefaultConfig, (config) =>
+  mergeConfigs(config, {
+    extend: { classGroups: { heading: ['h1', 'h2'] } }
+  })
+);
+```
 
 ### Typed group ids
 
