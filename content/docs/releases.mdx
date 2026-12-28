@@ -71,7 +71,7 @@ Minor release. `defineVariants` for options kept apart from `tv()`, a props cach
 ### Fixes
 
 - **Cold and cached calls agree**. Compound conditions match the same way on the first call and on cached calls: `false` and `"false"` also match a `null` prop or an omitted prop with no default, and `1` matches `"1"`. Variants named after prototype members, such as `toString`, resolve the same way too
-- **Cached slot results**. A cached slot result keeps a copy of the props it was called with, so mutating the props object afterwards does not reach it, and in-place `defaultVariants` edits read the same as on an uncached result
+- **Cached slot results**. Reassigning a variant on the original props object no longer affects a cached slot result. When all variants resolve to their defaults, explicit and omitted values can share a result. See [Slot overrides and defaults](/docs/slots#slot-overrides-and-defaults)
 - **Cache-key collisions**. `null` and `"null"`, `NaN` and `"NaN"`, and arrays or objects that serialize alike no longer share a cache entry
 - **Compound defaults**. In-place edits to the default of a compound condition key refresh the static result
 
