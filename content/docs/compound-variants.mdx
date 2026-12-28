@@ -67,7 +67,7 @@ const card = tv({
 
 The first call to a recipe captures its `compoundVariants` and `compoundSlots` rules and their condition keys. After that:
 
-- Edits to an existing rule's condition values, `class`, `className`, or `compoundSlots` target list (`slots`) take effect on the next parent call, meaning a call to the recipe itself, not to a slot function
+- The next call to the recipe picks up edits to an existing rule's condition values, `class`, `className`, or `compoundSlots` target list (`slots`)
 - Adding, removing, reordering, or replacing rules, or changing a rule's condition keys, needs a new recipe
 
 ```ts
@@ -83,7 +83,7 @@ button.compoundVariants[0].class = 'shadow-lg';
 button({ size: 'lg' }); // => "font-medium text-lg shadow-lg"
 ```
 
-A slot function you already hold keeps its original classes when called with no arguments or just a class override. A variant override recomputes its classes, so call the recipe once first if you edited a rule's classes or slot targets.
+A slot function you already have keeps its original classes when called with no arguments or just a class override. As of v4.2.2, a [variant override](/docs/slots#slot-overrides-and-defaults) picks up edits to the rule's classes and target slots without another call to the recipe.
 
 ## When to use them
 

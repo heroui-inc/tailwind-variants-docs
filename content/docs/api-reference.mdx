@@ -3,7 +3,7 @@ title: "API Reference"
 description: "Reference for tv, createTV, createCN, defineVariants, VariantProps, cn/cx/cnMerge, and configuration types exported by Tailwind Variants."
 ---
 
-Condensed reference for `tailwind-variants` v4.2.1.
+Condensed reference for `tailwind-variants` v4.2.2.
 
 ```ts
 import {
@@ -112,6 +112,36 @@ type ClassProp = {
 ```
 
 Pass variant keys plus optional `class` / `className` overrides.
+
+### Recipe metadata and caching
+
+Use props to switch variants. Treat `variants` and `slots` as read-only after the first call, including the objects and arrays inside them.
+
+- Calls that resolve to the defaults can share a cached result. Changing a default or replacing the selected option can refresh that result on the next call
+- Other combinations can keep their cached classes after you edit an option or slot. If you edit a nested object or array in place, even a new combination can reuse the old classes
+
+If themes use different classes, create each theme's recipes once and reuse them. When a parent changes, rebuild the recipes that [extend](/docs/extending) it and get fresh slot functions.
+
+```ts
+import { tv } from 'tailwind-variants';
+
+function createBadge(accent: string) {
+  const parent = tv({
+    slots: { base: 'inline-flex' },
+    variants: { tone: { accent: { base: accent } } }
+  });
+
+  return tv({ extend: parent, slots: { base: 'rounded' } });
+}
+
+const blue = createBadge('bg-blue-600');
+const green = createBadge('bg-green-600');
+
+blue({ tone: 'accent' }).base();  // => "inline-flex rounded bg-blue-600"
+green({ tone: 'accent' }).base(); // => "inline-flex rounded bg-green-600"
+```
+
+See [Slot overrides and defaults](/docs/slots#slot-overrides-and-defaults) and [Editing compound rules](/docs/compound-variants#editing-compound-rules).
 
 ## `createTV`
 

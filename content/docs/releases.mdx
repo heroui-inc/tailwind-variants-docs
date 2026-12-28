@@ -3,6 +3,41 @@ title: "Releases"
 description: "Notable Tailwind Variants releases and changes, including performance, merge, and API updates."
 ---
 
+## v4.2.2
+
+Patch release ([#337](https://github.com/heroui-inc/tailwind-variants/pull/337)). Slot functions handle `null` the same way as the parent. Fixes stale classes after compound rule edits and nested recipe calls.
+
+### Fixes
+
+- **Slot overrides**. A slot used to fall back to the parent's value or the default when you passed `null`. Only `undefined` falls back now ([#336](https://github.com/heroui-inc/tailwind-variants/pull/336)) ([Slot overrides and defaults](/docs/slots#slot-overrides-and-defaults))
+- **`null` defaults**. When a variant defaults to `null`, omitting it can select the `false` option. Passing `null` explicitly drops the variant's classes. The two calls no longer share a cached result
+- **Compound rules**. After you edit a rule's classes or target slots, a variant override picks up the change without another parent call. [Debug traces](/docs/debugging#slotted-recipes) use the same rules ([Editing compound rules](/docs/compound-variants#editing-compound-rules))
+- **Nested calls**. When a getter or a custom `twMerge` function calls a recipe while another call is resolving, the two calls keep their classes separate. The outer call no longer overwrites a newer cached result
+
+Overriding a variant on a slot now checks the target list of each `compoundSlots` rule. This can take longer on recipes with many rules. Calls with no arguments or just `class` or `className` skip that check.
+
+### Dropping a variant on a slot
+
+In JavaScript, pass `null` to drop the color for one call. The TypeScript prop types are unchanged.
+
+```js
+import { tv } from 'tailwind-variants';
+
+const button = tv({
+  slots: { base: 'inline-flex' },
+  variants: {
+    color: { red: { base: 'text-red-500' }, blue: { base: 'text-blue-500' } }
+  },
+  defaultVariants: { color: 'red' }
+});
+
+const { base } = button({ color: 'blue' });
+
+base({ color: undefined }); // => "inline-flex text-blue-500"
+base({ color: null });      // => "inline-flex" (4.2.1: "inline-flex text-blue-500")
+base();                     // => "inline-flex text-blue-500"
+```
+
 ## v4.2.1
 
 Patch release ([#335](https://github.com/heroui-inc/tailwind-variants/pull/335)). Complete merge configs replace the defaults in `createTwMerge` and `createTailwindMerge`, as in `tailwind-merge`.
@@ -71,7 +106,7 @@ Minor release. `defineVariants` for options kept apart from `tv()`, a props cach
 ### Fixes
 
 - **Cold and cached calls agree**. Compound conditions match the same way on the first call and on cached calls: `false` and `"false"` also match a `null` prop or an omitted prop with no default, and `1` matches `"1"`. Variants named after prototype members, such as `toString`, resolve the same way too
-- **Cached slot results**. A cached slot result keeps a copy of the props it was called with, so mutating the props object afterwards does not reach it, and in-place `defaultVariants` edits read the same as on an uncached result
+- **Cached slot results**. Changing a variant on the props object after a call no longer changes the cached slot result ([Slot overrides and defaults](/docs/slots#slot-overrides-and-defaults))
 - **Cache-key collisions**. `null` and `"null"`, `NaN` and `"NaN"`, and arrays or objects that serialize alike no longer share a cache entry
 - **Compound defaults**. In-place edits to the default of a compound condition key refresh the static result
 
