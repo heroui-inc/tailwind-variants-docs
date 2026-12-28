@@ -36,13 +36,13 @@ base({ class: 'border border-zinc-200' });
 title({ className: 'text-lg' });
 ```
 
-Each slot function accepts the same override props as the root call.
+You can also [override a variant on a single slot](/docs/slots#slot-overrides-and-defaults).
 
 ## Slotted root overrides
 
-You can also pass overrides to the root call — they apply to the implicit or explicit `base` slot:
+Pass `class` or `className` directly to `base`, whether the slot is implicit or explicit. The parent call ignores class overrides in slot mode.
 
 ```ts
-const slots = alert({ class: 'max-w-md' });
-slots.base(); // includes max-w-md
+const slots = alert();
+slots.base({ class: 'max-w-md' }); // => "flex gap-3 rounded-lg p-4 max-w-md"
 ```
