@@ -36,21 +36,15 @@ title();
 
 ## Variants per slot
 
-With slots, variant values must be **objects** — one class string (or array) per slot:
+Use an object to give each slot its own classes for a variant. A string or array applies to `base` only.
 
 <DemoPreview code={slotsAlert} lang="ts">
   <SlotsAlertDemo />
 </DemoPreview>
 
-TV selects the correct classes for each slot automatically.
-
 ### Slot overrides and defaults
 
-A slot function keeps the classes resolved by the parent call. Calling it with only `class` or `className` adds an override to those classes. Passing a variant value other than `undefined` asks the slot to resolve its variants again.
-
-If the parent selects a non-default variant, the slot remembers explicit parent values and looks up current defaults for omitted variants. Passing `undefined` works like omitting the variant.
-
-When every variant resolves to its default, an explicit default and an omitted value can share the same slot functions. If you later edit `defaultVariants` in place, a variant override can pick up the new default even for a value you passed explicitly to the parent. To keep a particular value, pass it directly to the slot.
+Pass a variant to a slot function to override it for that call. Other variants keep the parent's selection.
 
 ```ts
 import { tv } from 'tailwind-variants';
@@ -65,11 +59,19 @@ const card = tv({
 });
 
 const { base } = card({ tone: 'bold' });
+
 base({ active: true });               // => "rounded bg-slate-800 ring-2"
 base({ tone: 'soft', active: true }); // => "rounded bg-slate-100 ring-2"
+base();                              // => "rounded bg-slate-800"
 ```
 
-For theme changes, [create a new recipe](/docs/api-reference#recipe-metadata-and-caching) and get its slot functions.
+Passing `undefined` inherits the parent's value or the default. In JavaScript, [passing `null`](/docs/releases#dropping-a-variant-on-a-slot) drops that variant's classes. A [`false` compound condition](/docs/compound-variants#boolean-conditions) can still match.
+
+If you change `defaultVariants` after calling `card()`, `base()` still returns the original classes. Passing only `class` or `className` merges your override with those classes.
+
+Passing a variant to `base` reads the current defaults for keys you omitted on the parent. In the example above, `tone` stays `'bold'` because you set it on the parent. If all variants match their defaults, `card({ tone: 'soft' })` and `card()` can share the same slot functions. Pass `tone` directly to `base` to keep it fixed when the default changes.
+
+For theme changes, [create a new recipe](/docs/api-reference#recipe-metadata-and-caching).
 
 ## Compound slots
 
