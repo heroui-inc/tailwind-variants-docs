@@ -44,6 +44,33 @@ With slots, variant values must be **objects** — one class string (or array) p
 
 TV selects the correct classes for each slot automatically.
 
+### Slot overrides and defaults
+
+A slot function keeps the classes resolved by the parent call. Calling it with only `class` or `className` adds an override to those classes. Passing a variant value other than `undefined` asks the slot to resolve its variants again.
+
+If the parent selects a non-default variant, the slot remembers explicit parent values and looks up current defaults for omitted variants. Passing `undefined` works like omitting the variant.
+
+When every variant resolves to its default, an explicit default and an omitted value can share the same slot functions. If you later edit `defaultVariants` in place, a variant override can pick up the new default even for a value you passed explicitly to the parent. To keep a particular value, pass it directly to the slot.
+
+```ts
+import { tv } from 'tailwind-variants';
+
+const card = tv({
+  slots: { base: 'rounded' },
+  variants: {
+    tone: { soft: { base: 'bg-slate-100' }, bold: { base: 'bg-slate-800' } },
+    active: { true: { base: 'ring-2' } }
+  },
+  defaultVariants: { tone: 'soft' }
+});
+
+const { base } = card({ tone: 'bold' });
+base({ active: true });               // => "rounded bg-slate-800 ring-2"
+base({ tone: 'soft', active: true }); // => "rounded bg-slate-100 ring-2"
+```
+
+For theme changes, [create a new recipe](/docs/api-reference#recipe-metadata-and-caching) and get its slot functions.
+
 ## Compound slots
 
 `compoundSlots` apply extra classes to specific slots when variant conditions match — same idea as compound variants, but targeted per slot:

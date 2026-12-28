@@ -113,6 +113,36 @@ type ClassProp = {
 
 Pass variant keys plus optional `class` / `className` overrides.
 
+### Recipe metadata and caching
+
+Use props to select a variant on each render. Treat the recipe options and the metadata exposed by `tv()` as read-only after the first call, including nested class maps and arrays.
+
+- Calls that resolve to the defaults can share a static result. A new call can pick up a changed default or a replacement for the selected option.
+- Other variant combinations are cached separately. Editing an option or slot in place can leave a previously cached combination using the old classes. Even a new combination can reuse an earlier result for a nested class map or array.
+
+When a theme changes the class definitions, build a new recipe from fresh options. Rebuild any recipes that [extend](/docs/extending) it and get new slot functions from the updated recipe. For a fixed set of themes, you can create each recipe once and switch between them.
+
+```ts
+import { tv } from 'tailwind-variants';
+
+function createBadge(accent: string) {
+  const parent = tv({
+    slots: { base: 'inline-flex' },
+    variants: { tone: { accent: { base: accent } } }
+  });
+
+  return tv({ extend: parent, slots: { base: 'rounded' } });
+}
+
+const blue = createBadge('bg-blue-600');
+const green = createBadge('bg-green-600');
+
+blue({ tone: 'accent' }).base();  // => "inline-flex rounded bg-blue-600"
+green({ tone: 'accent' }).base(); // => "inline-flex rounded bg-green-600"
+```
+
+See [Slot overrides and defaults](/docs/slots#slot-overrides-and-defaults) for how defaults affect slot functions you keep between calls.
+
 ## `createTV`
 
 Returns a `tv` with default config:
